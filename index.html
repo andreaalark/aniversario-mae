@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Aniversário, Mãe!</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffe6eb; /* Fundo rosado suave */
+        color: #333;
+        margin: 0;
+        padding: 30px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      /* O cartão principal */
+      .cartao {
+        background-color: white;
+        max-width: 550px;
+        width: 100%;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(214, 51, 108, 0.12);
+        text-align: center;
+      }
+
+      h1 {
+        color: #d6336c;
+        margin-top: 0;
+        margin-bottom: 5px;
+      }
+
+      .subtitulo {
+        color: #777;
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      /* Coração batendo */
+      .coracao {
+        font-size: 3em;
+        margin: 10px 0 22px 0;
+        display: inline-block;
+        animation: bater 1s infinite alternate;
+      }
+
+      @keyframes bater {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.2);
+        }
+      }
+
+      /* Conteúdo escondido que só aparece após clicar no botão */
+      #conteudo-surpresa {
+        display: none;
+        margin-top: 25px;
+        animation: aparecerSuave 0.8s ease forwards;
+      }
+
+      @keyframes aparecerSuave {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Estilo de cada bloco de foto + texto */
+      .momento {
+        background-color: #fff8f9;
+        border: 1px solid #ffccd5;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 25px;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .momento.visivel {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .momento img {
+        width: 100%;
+        max-width: 320px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(214, 51, 108, 0.08);
+        transition: transform 0.35s ease;
+      }
+
+      .momento img:hover {
+        transform: scale(1.03);
+      }
+
+      .momento h2 {
+        color: #d6336c;
+        font-size: 20px;
+        margin: 0 0 10px 0;
+      }
+
+      .momento p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #555;
+        margin: 0;
+        text-align: left;
+      }
+
+      /* Estilo do botão */
+      button {
+        background-color: #d6336c;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          background-color 0.3s;
+      }
+
+      button:hover {
+        background-color: #a61e4d;
+        transform: scale(1.05);
+      }
+
+      /* Mensagem final */
+      .mensagem-final {
+        margin-top: 10px;
+        padding: 20px;
+        background-color: #fff0f3;
+        border: 2px dashed #d6336c;
+        border-radius: 15px;
+        color: #d6336c;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      /* Ajustes específicos para telas de celular */
+      @media (max-width: 480px) {
+        body {
+          padding: 15px 10px;
+        }
+
+        .cartao {
+          padding: 25px 15px;
+          border-radius: 16px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .subtitulo {
+          font-size: 15px;
+        }
+
+        .momento {
+          padding: 15px;
+          margin-bottom: 18px;
+        }
+
+        .momento img {
+          max-width: 100%;
+          height: 210px;
+        }
+
+        .momento h2 {
+          font-size: 18px;
+        }
+
+        .momento p {
+          font-size: 14.5px;
+        }
+
+        button {
+          width: 100%;
+          padding: 15px 20px;
+        }
+
+        button:hover {
+          transform: none;
+        }
+
+        .mensagem-final {
+          font-size: 16px;
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cartao">
+      <h1>Feliz Aniversário, Mãe! 🎂</h1>
+      <div class="coracao">❤️</div>
+      <p class="subtitulo">
+        Preparei uma pequena lembrança da nossa história...
+      </p>
+
+      <!-- BOTÃO INICIAL -->
+      <button id="btn-abrir" onclick="abrirSurpresa()">
+        Clique para abrir sua surpresa 🎁
+      </button>
+
+      <!-- TUDO ABAIXO SÓ APARECE APÓS CLICAR NO BOTÃO -->
+      <div id="conteudo-surpresa">
+        <!-- BLOCO 1 -->
+        <div class="momento">
+          <h2>Desde o comecinho...</h2>
+          <img src="/1.jpg" alt="Eu bebê" />
+          <p>
+            Desde cedo aprendi que a vida nem sempre caminha como queremos,
+            fazemos muitos desvios, o caminho e exaustivo e desanimados na
+            maioria das vezes. Mas sua história é mais linda do que imagina, e
+            você e mais forte do que se lembra. Desde pequena sempre me ensinou
+            a ser persistente, paciente (apesar de as vezes você não ser muito
+            não). Mas aprendi a não desistir, além da minha existência esse foi
+            um dos milhares de presentes que me deu. Seu amor, carinho,
+            compreensão.
+          </p>
+        </div>
+
+        <!-- BLOCO 2 -->
+        <div class="momento">
+          <h2>Crescendo ao seu lado 🌱</h2>
+          <img src="/2.jpeg" alt="Eu adolescente" />
+          <p>
+            Outra coisa que aprendi com você são os momentos, não importava se
+            era uma casa grande, pequena de tijolos, mas sim os momentos bons
+            que vivíamos juntos. Onde podíamos fazer uma fogueira no quintal, ou
+            brincar com a luz da vela quando faltava a luz. Sei que hoje a
+            senhora se fecha um pouquinho mais dentro de sua mente, que está
+            cansada e que quer comprar nossa casinha. Mas coisas vão e vem, e
+            momentos ficam, e família e o que nos dá força pra lutar cada dia
+            mais um pouquinho. Nem todo mundo que passou e chegou na sua vida
+            ficou, alguns deixaram marcas bonitas, outros marcas dolorosas, mas
+            você já passou por cada coisa. Isso te faz forte, mas vejo que está
+            cansada. Mas se pudesse ver, como eu te vejo, veria como a vejo
+            forte e possível de conquistar tudo que deseja.
+          </p>
+        </div>
+
+        <!-- BLOCO 3 -->
+        <div class="momento">
+          <h2>Lembrando você que...</h2>
+          <img src="/3.jpg" alt="Eu adolescente" />
+          <p>
+            Como aquela Andréa de 20 anos, você é tão forte quanto ela! Com uma
+            única diferença, aquela Andréa não tinha o conhecimento da Andréa de
+            hoje. Você ainda tem aquele mesmo espirito jovem, forte, arredio,
+            persistente, engraçado, e com sendo de humor duvidoso as vezes. rs
+          </p>
+        </div>
+
+        <!-- BLOCO 4 -->
+        <div class="momento">
+          <h2>Não muda o seu espírito...</h2>
+          <img src="/4.jpeg" alt="Eu adolescente" />
+          <p>
+            Aquele dia você disse que eu não entendia, não como você entendia. É
+            verdade. Mas eu sempre estive aqui, e sempre vou estar aqui, e senti
+            tudo com você. Mas eu sei algo que as vezes eu sinto que você não
+            lembra, o quão forte você continua sendo, mesmo quando está cansada.
+            E tudo bem estar cansado.
+          </p>
+        </div>
+
+        <!-- BLOCO 5 -->
+        <div class="momento">
+          <h2>Nem sempre é simples...</h2>
+          <img src="/5.jpeg" alt="Eu adolescente" />
+          <p>
+            Tantos anos já passaram e eu entendo que se sente culpada por muita
+            coisa, peso por muita coisa. Que não alcançamos. Muitas vezes me
+            encontro triste mal por sentir que não sou a filha que gostaria de
+            ter sido a você, lhe dar o orgulho que gostaria de ter lhe dado. Mas
+            ainda vou chegar lá, e não é algo para você sentir peso. Me orgulho
+            da adolescente que eu fui, e me orgulho da pessoa que sou hoje, e me
+            orgulho de ter você como mãe.
+          </p>
+        </div>
+
+        <!-- BLOCO 6 -->
+        <div class="momento">
+          <h2>Nossa Família ❤️</h2>
+          <img src="/6.jpg" alt="Nossa família" />
+          <p>
+            Então hoje quero dizer que tenho orgulho de ter você como minha mãe,
+            e orgulho da nossa história, e que nós vamos chegar lá, temos saúde,
+            e umas as outras, e que hoje seja um dia feliz. E que lhe desejo
+            muitos anos de vida, saúde, vitorias, histórias, e na próxima vez
+            que eu fizer esse memorial novamente, sera com fotos lindas da gente
+            passeando e no nosso apartamento, completando um dos seus sonhos.
+            Mas a nossa casa sempre foi e será você.
+          </p>
+        </div>
+
+        <!-- MENSAGEM FINAL -->
+        <div class="mensagem-final">
+          🎉 Te amo infinito, Mãe! Que esse novo ano de vida seja repleto de
+          saúde e alegria! 🎉
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function abrirSurpresa() {
+        const conteudo = document.getElementById("conteudo-surpresa");
+        const botao = document.getElementById("btn-abrir");
+        const blocos = document.querySelectorAll(".momento");
+
+        conteudo.style.display = "block";
+        botao.style.display = "none";
+
+        blocos.forEach((bloco, index) => {
+          setTimeout(() => {
+            bloco.classList.add("visivel");
+          }, index * 140);
+        });
+      }
+    </script>
+  </body>
+</html>
